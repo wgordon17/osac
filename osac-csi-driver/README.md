@@ -72,8 +72,9 @@ The VAST NFS node plugin holds no VAST credential either; it reads everything
 from the volume and publish context.
 
 The CSIDriver keeps `attachRequired: true`, so the hub attacher still creates a
-VolumeAttachment for NFS volumes. The `vast/nfs=none` entry in
-`controller.vendorControllers` makes that attach a no-op.
+VolumeAttachment for NFS volumes. The controller resolves
+`controller.vendorControllers` by backend only, so VAST NFS attach and detach
+go to the `vast` endpoint.
 
 With `vendors.vast.enabled`, the block node DaemonSet `<fullname>-vast-node`
 renders as before from `vendors.vast.config`. Setting
@@ -89,9 +90,7 @@ network. `allowPrivilegeEscalation` stays true because Kubernetes rejects
 `privileged: true` without it. It never mounts
 `vendors.vast.config.credentialsSecret`. The node DaemonSet's `--vendor-sockets`
 then adds `vast/nfs=<socket>` to `node.vendorSockets`, unless that value already
-has a `vast/nfs` entry. A `controller.vendorControllers` value supplied at
-install replaces the chart default, so it must include `vast/nfs=none` when NFS
-is enabled.
+has a `vast/nfs` entry.
 
 ## Build
 

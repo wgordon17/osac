@@ -177,8 +177,8 @@ spec:
               value: INFO
             - name: X_CSI_VERIFY_SSL
               value: {{ .Values.vendors.vast.config.verifySsl | quote }}
-            # The hub controller's attach is a no-op for NFS, so the node does
-            # not wait for publish context from ControllerPublishVolume.
+            # NFS mounts need no publish context, so the node does not wait
+            # for one from ControllerPublishVolume.
             - name: X_CSI_ATTACH_REQUIRED
               value: "false"
             - name: X_CSI_NFS_SERVICES_WAIT
